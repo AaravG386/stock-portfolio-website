@@ -1,0 +1,45 @@
+.table-container {
+  overflow-x: auto;
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  border: 1px solid var(--border-color);
+}
+
+.portfolio-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.portfolio-table th, 
+.portfolio-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.portfolio-table th {
+  background-color: #FAFAFA;
+  font-weight: 600;
+  color: var(--text-gray);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.portfolio-table tbody tr:nth-child(even) {
+  background-color: #Fcfcfc;
+}
+
+.portfolio-table tbody tr:hover {
+  background-color: var(--hover-bg);
+}
+
+.portfolio-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.symbol-cell {
+  font-weight: 700;
+  color: var(--primary-navy);
+}

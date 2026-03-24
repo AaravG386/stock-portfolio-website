@@ -1,0 +1,54 @@
+:root {
+  --primary-navy: #0B1E36;
+  --bg-light: #F4F7F6;
+  --text-dark: #333333;
+  --text-light: #FFFFFF;
+  --text-gray: #666666;
+  --positive-green: #2ecc71;
+  --negative-red: #e74c3c;
+  --border-color: #E0E0E0;
+  --card-bg: #FFFFFF;
+  --hover-bg: #f8f9fa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.positive {
+  color: var(--positive-green);
+  font-weight: 600;
+}
+
+.negative {
+  color: var(--negative-red);
+  font-weight: 600;
+}
+
+.page-title {
+  margin-bottom: 2rem;
+  color: var(--primary-navy);
+  font-size: 2rem;
+}

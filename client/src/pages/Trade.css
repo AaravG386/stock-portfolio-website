@@ -1,0 +1,92 @@
+.trade-container {
+  width: 100%;
+}
+
+.trade-card {
+  background-color: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border: 1px solid var(--border-color);
+  max-width: 500px;
+  margin: 0 auto; 
+}
+
+.trade-form .form-group {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.trade-form label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.trade-form input {
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.trade-form input:focus {
+  border-color: var(--primary-navy);
+}
+
+.trade-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn-trade {
+  flex: 1;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-trade:hover {
+  opacity: 0.9;
+}
+
+.btn-trade:active {
+  transform: scale(0.98);
+}
+
+.btn-buy {
+  background-color: var(--positive-green);
+}
+
+.btn-sell {
+  background-color: var(--negative-red);
+}
+
+.trade-message {
+  margin-top: 2rem;
+  padding: 1rem;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.trade-message.success {
+  background-color: #e8f8f5;
+  color: #1e8449;
+  border: 1px solid #d1f2eb;
+}
+
+.trade-message.error {
+  background-color: #fdedec;
+  color: #c0392b;
+  border: 1px solid #fadbd8;
+}

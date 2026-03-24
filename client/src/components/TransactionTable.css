@@ -1,0 +1,50 @@
+.transaction-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.transaction-table th, 
+.transaction-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.transaction-table th {
+  background-color: #FAFAFA;
+  font-weight: 600;
+  color: var(--text-gray);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+/* Alternating row colors */
+.transaction-table tbody tr:nth-child(even) {
+  background-color: #Fcfcfc;
+}
+
+.transaction-table tbody tr:hover {
+  background-color: var(--hover-bg);
+}
+
+.transaction-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.type-cell {
+  font-weight: 700;
+}
+
+.type-buy {
+  color: var(--positive-green);
+}
+
+.type-sell {
+  color: var(--negative-red);
+}
+
+.symbol-cell {
+  font-weight: 700;
+  color: var(--primary-navy);
+}
