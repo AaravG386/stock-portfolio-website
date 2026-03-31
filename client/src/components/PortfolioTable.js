@@ -4,7 +4,7 @@ import './PortfolioTable.css';
 const PortfolioTable = ({ holdings }) => {
   return (
     <div className="table-container">
-      <table className="portfolio-table">
+      <table className="data-table">
         <thead>
           <tr>
             <th>Symbol</th>
@@ -17,25 +17,30 @@ const PortfolioTable = ({ holdings }) => {
           </tr>
         </thead>
         <tbody>
-          {holdings.map((stock, index) => {
+          {/* Added '?' to prevent crashes if holdings is ever undefined */}
+          {holdings?.map((stock) => {
+            const qty = Number(stock.quantity) || 0;
+            const avgPrice = Number(stock.averageBuyPrice) || 0;
+            const currentPrice = Number(stock.currentPrice) || 0;
             
-            const totalValue = stock.quantity * stock.currentPrice;
-            const profitLoss = (stock.currentPrice - stock.averageBuyPrice) * stock.quantity;
-            
-          
-            const plClass = profitLoss >= 0 ? 'positive' : 'negative';
-            const plSign = profitLoss >= 0 ? '+' : '';
+            // Internal Table Math
+            const totalValue = qty * currentPrice;
+            const profitLoss = totalValue - (qty * avgPrice);
+            const isNegative = profitLoss < 0;
 
+            // Changed key from index to stock.symbol for better React performance
             return (
-              <tr key={index}>
-                <td className="symbol-cell">{stock.symbol}</td>
-                <td>{stock.companyName}</td>
-                <td>{stock.quantity}</td>
-                <td>${stock.averageBuyPrice.toFixed(2)}</td>
-                <td>${stock.currentPrice.toFixed(2)}</td>
-                <td>${totalValue.toFixed(2)}</td>
-                <td className={plClass}>
-                  {plSign}${profitLoss.toFixed(2)}
+              <tr key={stock.symbol}>
+                <td><strong>{stock.symbol}</strong></td>
+                <td>{stock.companyName || stock.symbol}</td>
+                <td>{qty}</td>
+                <td>${avgPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                
+                <td>${currentPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                <td>${totalValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                
+                <td className={isNegative ? 'negative' : 'positive'}>
+                  {isNegative ? '-' : '+'}${Math.abs(profitLoss).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </td>
               </tr>
             );

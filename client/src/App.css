@@ -1,14 +1,24 @@
+/* Import the Inter font for that clean, premium financial look */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
 :root {
-  --primary-navy: #0B1E36;
-  --bg-light: #F4F7F6;
-  --text-dark: #333333;
-  --text-light: #FFFFFF;
-  --text-gray: #666666;
-  --positive-green: #2ecc71;
-  --negative-red: #e74c3c;
-  --border-color: #E0E0E0;
-  --card-bg: #FFFFFF;
-  --hover-bg: #f8f9fa;
+  /* Aurora Fintech Color Palette */
+  --bg-main: #0B1120;       /* Deep midnight slate */
+  --card-bg: #1E293B;       /* Slightly lighter slate for lifted cards */
+  --border-color: #334155;  /* Subtle divider lines */
+  
+  /* Text Colors */
+  --text-dark: #F8FAFC;     /* Crisp off-white for headings/values */
+  --text-light: #FFFFFF;    /* Pure white for emphasis */
+  --text-gray: #94A3B8;     /* Soft slate-gray for labels */
+  
+  /* Accents */
+  --primary-navy: #6366F1;  /* Glowing Indigo */
+  --primary-hover: #4F46E5; /* Deeper Indigo for hover states */
+  --positive-green: #10B981;/* Emerald Green */
+  --negative-red: #F43F5E;  /* Rose Red */
+  
+  --font-family: 'Inter', sans-serif;
 }
 
 * {
@@ -18,37 +28,38 @@
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: var(--bg-light);
+  background-color: var(--bg-main);
   color: var(--text-dark);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
 }
 
 .app-container {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
 }
 
 .main-content {
   flex: 1;
-  padding: 2rem;
-  max-width: 1100px;
+  padding: 2.5rem 2rem;
+  max-width: 1200px;
   margin: 0 auto;
   width: 100%;
 }
 
-.positive {
-  color: var(--positive-green);
-  font-weight: 600;
-}
-
-.negative {
-  color: var(--negative-red);
-  font-weight: 600;
-}
-
 .page-title {
+  font-size: 2.25rem;
+  font-weight: 800;
   margin-bottom: 2rem;
-  color: var(--primary-navy);
-  font-size: 2rem;
+  color: var(--text-light);
+  letter-spacing: -0.03em;
+}
+
+/* Global Card Styling (Used on Dashboard, Trade, etc.) */
+.card, .trade-card, .login-card, .table-container {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }

@@ -4,32 +4,30 @@ import './TransactionTable.css';
 const TransactionTable = ({ transactions }) => {
   return (
     <div className="table-container">
-      <table className="transaction-table">
+      <table className="data-table">
         <thead>
           <tr>
             <th>Type</th>
             <th>Symbol</th>
             <th>Quantity</th>
-            <th>Price Per Share</th>
-            <th>Total Amount</th>
+            <th>Price</th>
+            <th>Total</th>
             <th>Date</th>
           </tr>
         </thead>
         <tbody>
-          {transactions.map((tx, index) => {
-            const typeClass = tx.type === 'BUY' ? 'type-buy' : 'type-sell';
-            
-            return (
-              <tr key={index}>
-                <td className={`type-cell ${typeClass}`}>{tx.type}</td>
-                <td className="symbol-cell">{tx.symbol}</td>
-                <td>{tx.quantity}</td>
-                <td>${tx.pricePerShare.toFixed(2)}</td>
-                <td>${tx.totalAmount.toFixed(2)}</td>
-                <td>{tx.date}</td>
-              </tr>
-            );
-          })}
+          {transactions.map((tx, index) => (
+            <tr key={index}>
+              <td className={tx.type === 'BUY' ? 'positive' : 'negative'}>
+                {tx.type}
+              </td>
+              <td><strong>{tx.symbol}</strong></td>
+              <td>{tx.quantity}</td>
+              <td>${Number(tx.priceAtTime).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+              <td>${Number(tx.totalAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+              <td>{new Date(tx.timestamp).toLocaleDateString()}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>

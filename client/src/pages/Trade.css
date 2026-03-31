@@ -1,15 +1,17 @@
 .trade-container {
   width: 100%;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .trade-card {
-  background-color: var(--card-bg);
   padding: 2.5rem;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  border: 1px solid var(--border-color);
   max-width: 500px;
-  margin: 0 auto; 
+  margin: 0 auto;
 }
 
 .trade-form .form-group {
@@ -20,73 +22,96 @@
 
 .trade-form label {
   margin-bottom: 0.5rem;
-  font-weight: 500;
-  color: var(--text-dark);
+  font-weight: 600;
+  color: var(--text-gray);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Flex group to align Input and Button perfectly */
+.symbol-input-group {
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
 }
 
 .trade-form input {
-  padding: 0.75rem;
+  flex: 1;
+  padding: 1rem;
+  background-color: rgba(11, 17, 32, 0.5);
   border: 1px solid var(--border-color);
-  border-radius: 4px;
+  color: var(--text-light);
+  border-radius: 8px;
   font-size: 1rem;
   outline: none;
-  transition: border-color 0.2s;
+  transition: all 0.2s ease;
 }
 
-.trade-form input:focus {
-  border-color: var(--primary-navy);
+/* THE FIX: Indigo "Get Quote" Button */
+.btn-quote {
+  background-color: rgba(99, 102, 241, 0.1) !important;
+  color: var(--primary-navy) !important;
+  border: 1px solid rgba(99, 102, 241, 0.4) !important;
+  padding: 0 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-quote:hover:not(:disabled) {
+  background-color: var(--primary-navy) !important;
+  color: white !important;
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
 }
 
 .trade-buttons {
   display: flex;
   gap: 1rem;
-  margin-top: 1rem;
+  margin-top: 2rem;
 }
 
 .btn-trade {
   flex: 1;
-  padding: 0.85rem;
+  padding: 1rem;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
+  text-transform: uppercase;
   color: var(--text-light);
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.1s;
-}
-
-.btn-trade:hover {
-  opacity: 0.9;
-}
-
-.btn-trade:active {
-  transform: scale(0.98);
+  transition: all 0.2s ease;
 }
 
 .btn-buy {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--positive-green);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.btn-buy:hover:not(:disabled) {
   background-color: var(--positive-green);
+  color: white;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
 }
 
 .btn-sell {
+  background-color: rgba(244, 63, 94, 0.1);
+  color: var(--negative-red);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+}
+
+.btn-sell:hover:not(:disabled) {
   background-color: var(--negative-red);
+  color: white;
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.3);
 }
 
-.trade-message {
-  margin-top: 2rem;
-  padding: 1rem;
-  border-radius: 4px;
-  text-align: center;
-  font-weight: 500;
-}
-
-.trade-message.success {
-  background-color: #e8f8f5;
-  color: #1e8449;
-  border: 1px solid #d1f2eb;
-}
-
-.trade-message.error {
-  background-color: #fdedec;
-  color: #c0392b;
-  border: 1px solid #fadbd8;
+.btn-trade:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }

@@ -42,7 +42,7 @@ const registerUser = async (req, res) => {
       passwordHash,
     });
 
-    // Create empty portfolio for user
+    // Create empty portfolio
     await Portfolio.create({
       userId: user._id,
       holdings: [],
@@ -50,18 +50,11 @@ const registerUser = async (req, res) => {
 
     const token = generateToken(user._id);
 
+    // ✅ FIXED RESPONSE
     res.status(201).json({
       success: true,
       message: "User registered successfully",
-      data: {
-        token,
-        user: {
-          id: user._id,
-          username: user.username,
-          email: user.email,
-          virtualBalance: user.virtualBalance,
-        },
-      },
+      token,
     });
   } catch (error) {
     res.status(500).json({
@@ -103,18 +96,10 @@ const loginUser = async (req, res) => {
 
     const token = generateToken(user._id);
 
+    // ✅ FIXED RESPONSE
     res.status(200).json({
       success: true,
-      message: "Login successful",
-      data: {
-        token,
-        user: {
-          id: user._id,
-          username: user.username,
-          email: user.email,
-          virtualBalance: user.virtualBalance,
-        },
-      },
+      token,
     });
   } catch (error) {
     res.status(500).json({

@@ -1,43 +1,67 @@
 .dashboard-container {
   width: 100%;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .summary-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 3rem;
+  display: flex;
+  margin-bottom: 2rem;
 }
 
+/* Slimmer, more professional Hero Card */
 .card {
-  background-color: var(--card-bg);
-  padding: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  border: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  width: 100%;
+  padding: 2rem; /* Reduced padding significantly */
+  background: linear-gradient(145deg, #1E293B 0%, #0F172A 100%);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+}
+
+/* Keep the glowing top edge but make it thinner */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #3B82F6, #8B5CF6, #EC4899);
 }
 
 .card h3 {
-  font-size: 1rem;
   color: var(--text-gray);
-  margin-bottom: 0.5rem;
-  font-weight: 500;
+  font-size: 0.8rem; /* Smaller label */
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
 }
 
 .card-value {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--text-dark);
+  font-size: 2.5rem; /* Much more reasonable size */
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
 }
 
-.recent-transactions-section h2 {
-  font-size: 1.5rem;
-  color: var(--primary-navy);
-  margin-bottom: 1rem;
+.recent-transactions h2 {
+  font-size: 1.1rem;
   font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .card-value {
+    font-size: 2rem;
+  }
 }

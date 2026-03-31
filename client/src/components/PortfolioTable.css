@@ -1,45 +1,61 @@
 .table-container {
+  width: 100%;
   overflow-x: auto;
-  background-color: var(--card-bg);
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.3);
 }
 
-.portfolio-table {
+.data-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
 }
 
-.portfolio-table th, 
-.portfolio-table td {
-  padding: 1rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.portfolio-table th {
-  background-color: #FAFAFA;
-  font-weight: 600;
+.data-table th {
   color: var(--text-gray);
+  font-weight: 600;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  font-size: 0.85rem;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.1em;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(15, 23, 42, 0.5);
 }
 
-.portfolio-table tbody tr:nth-child(even) {
-  background-color: #Fcfcfc;
+.data-table td {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
 }
 
-.portfolio-table tbody tr:hover {
-  background-color: var(--hover-bg);
+.data-table tbody tr {
+  transition: all 0.2s ease;
+  cursor: default;
+  position: relative;
 }
 
-.portfolio-table tbody tr:last-child td {
+.data-table tbody tr:hover {
+  background-color: rgba(99, 102, 241, 0.1) !important; 
+  box-shadow: inset 4px 0 0 0 var(--primary-navy);
+}
+
+.data-table tbody tr:hover td {
+  color: var(--text-light);
+}
+
+.data-table tbody tr:last-child td {
   border-bottom: none;
 }
 
-.symbol-cell {
-  font-weight: 700;
-  color: var(--primary-navy);
+.positive {
+  color: var(--positive-green) !important;
+  font-weight: 600;
+}
+
+.negative {
+  color: var(--negative-red) !important;
+  font-weight: 600;
 }

@@ -1,50 +1,66 @@
-.transaction-table {
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.3);
+}
+
+.data-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
 }
 
-.transaction-table th, 
-.transaction-table td {
-  padding: 1rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.transaction-table th {
-  background-color: #FAFAFA;
-  font-weight: 600;
+.data-table th {
   color: var(--text-gray);
+  font-weight: 600;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  font-size: 0.85rem;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.1em;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(15, 23, 42, 0.5);
 }
 
-/* Alternating row colors */
-.transaction-table tbody tr:nth-child(even) {
-  background-color: #Fcfcfc;
+.data-table td {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
 }
 
-.transaction-table tbody tr:hover {
-  background-color: var(--hover-bg);
+/* --- THE NEW HOVER LOGIC --- */
+.data-table tbody tr {
+  transition: all 0.2s ease;
+  cursor: default;
+  position: relative;
 }
 
-.transaction-table tbody tr:last-child td {
+.data-table tbody tr:hover {
+  /* Much more evident background contrast */
+  background-color: rgba(99, 102, 241, 0.1) !important; 
+  
+  /* Adds a glowing Indigo line on the far left of the row */
+  box-shadow: inset 4px 0 0 0 var(--primary-navy);
+}
+
+.data-table tbody tr:hover td {
+  /* Brightens text when hovering */
+  color: var(--text-light);
+}
+
+.data-table tbody tr:last-child td {
   border-bottom: none;
 }
 
-.type-cell {
-  font-weight: 700;
+.positive {
+  color: var(--positive-green) !important;
+  font-weight: 600;
 }
 
-.type-buy {
-  color: var(--positive-green);
-}
-
-.type-sell {
-  color: var(--negative-red);
-}
-
-.symbol-cell {
-  font-weight: 700;
-  color: var(--primary-navy);
+.negative {
+  color: var(--negative-red) !important;
+  font-weight: 600;
 }
